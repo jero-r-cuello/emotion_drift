@@ -11,6 +11,7 @@ Run every command from the repository root. Environment setup is in the
 | `src/`, `scripts/` | The full pipeline: stimulus generation, inference with activation capture, annotation, probing, and analyses |
 | `data/01_stimuli/` | The three stimulus corpora used in the paper |
 | `data/04_annotated/` | The expert-annotated calibration subset and the LLM annotations used to select the judge |
+| `data/05_probe_testsplit/` | The prompt-position Ekman probes at the plateau layers and the activations of their test split, used for cross-domain transfer |
 | `results/`, `results_human_centric_rerun/` | The CSVs behind the figures and tables of the paper |
 
 Not included, because of their size: the model responses (about 3 GB), the judge
@@ -167,6 +168,23 @@ python src/llm/generated_prompt_variance_checks.py   # additional lexical-divers
 
 The intent-polarity flow reads the responses and annotations of stages 2 and 3.
 The polarity of every concept and label is defined in `src/nlp/emotion_polarity.py`.
+
+### 8. Additional analyses (Section 4.2, Appendices A, D and E)
+
+Run from the repository root. Each script documents its inputs and outputs in
+its docstring and writes its results under `data/<NN>_<name>/`. The first two
+run on files included in this archive; the others read the outputs of stages 2
+to 4.
+
+| Command | Paper |
+|---|---|
+| `python -m src.robustness.cross_probing` | Cross-domain transfer of the prompt-position probes (Section 4.2), from `data/05_probe_testsplit/`. It also computes a re-standardised transfer and a probe-stability baseline, not reported in the paper |
+| `python -m src.robustness.sign_test` | Across-model test of the domain × position interaction (Appendix E), from `results/slot_sweep_*.csv` |
+| `python -m src.text_baseline.run_text_baselines` | Text-only TF-IDF baseline on the prompt and on the response text (Appendix E) |
+| `python -m src.robustness.class_counts` | Primary-label distribution per model, domain and taxonomy (Appendix D) |
+| `src/second_annotator/` | Second judge (Claude Haiku 5.5) on the calibration subset and on a sample of every model and domain (Appendix A). Steps in its README; requires `OPENROUTER_API_KEY` |
+| `python -m src.robustness.cross_probing_bootstrap` | Paired bootstrap of the transfer drop. Not reported in the paper |
+| `src/reencode/`, `src/robustness/probe_robustness.py` | Re-encoding control, label-noise and class-matched probes (GPU). Not reported in the paper; steps in `src/reencode/README.md` |
 
 ## Result files and where they appear in the paper
 

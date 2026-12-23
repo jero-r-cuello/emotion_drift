@@ -43,7 +43,11 @@ After generation, they move closer together.
 └── src/
     ├── llm/              # stimulus generation, inference with activation hooks
     ├── nlp/              # annotation and judge calibration
-    └── probes/           # probes, RSA, probe-weight geometry, paper figures
+    ├── probes/           # probes, RSA, probe-weight geometry, paper figures
+    ├── robustness/       # cross-domain transfer, sign test, class counts, extra controls
+    ├── second_annotator/ # second judge (Claude Haiku 5.5)
+    ├── text_baseline/    # text-only TF-IDF baseline
+    └── reencode/         # re-encoding control (not reported in the paper)
 ```
 
 ## Setup
