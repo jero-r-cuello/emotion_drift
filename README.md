@@ -1,4 +1,4 @@
-# Do LLMs Feel Electric Emotions? The Geometry of Affect Across AI-centric and User-centric Scenarios
+# Affective Representations of Large Language Models Differ Between AI-Centric and Human-Centric Scenarios
 
 Code and data for the paper. We train linear probes that decode the emotional
 tone of a model's response from its hidden states, and ask if the representations are different based on the psychological taxonomy used to label the
